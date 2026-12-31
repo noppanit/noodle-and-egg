@@ -50,6 +50,9 @@ FACES = {
                  "pupils": [(0, -210), (56, -212)],
                  "moods": {"happy": 'M-16-178Q12-158 38-174', "worried": "M-14-168Q10-190 34-168"}},
 }
+# ink hatching: inside the clothes, on the side facing away from the light
+HATCH = {'scholar': 'M-32-214L-4-206L-14-114Q-32-116-43-121Z',
+         'sidekick': 'M-80-138L-46-132L-42-46L-68-56Q-82-96-80-138Z'}
 LENS_HANDLE = 'M78-184L70-196'
 LENS = 'M32 -216a24 24 0 1 0 48 0a24 24 0 1 0 -48 0Z'
 
@@ -100,6 +103,10 @@ STYLES = {
               'scarf': '#FFF8E8'}},
 }
 PAPER = "#FBFAF5"
+PAGE = "#FFFDF5"  # the page, in both styles
+HALO = "#FFE08A"  # the radial glow behind the page, color only
+SHADOW = "#2A1020"  # drop shadow, color only
+RED_PEN = "#D9304A"  # stamps and corrections
 PARTS = {"scholar": SCHOLAR, "sidekick": SIDEKICK}
 SIZE = {"scholar": (-165, -500, 320, 520), "sidekick": (-140, -380, 250, 400)}
 
@@ -113,17 +120,22 @@ class Pen:
         self.style, self.pal, self.uid, self.n = style, STYLES[style], uid, 0
 
     def defs(self):
+        """The filters and patterns this style needs. Put them once at the top of the SVG."""
         u = self.uid
+        if self.style == "ink":
+            return (
+                f'<defs><filter id="{u}-rough" x="-20%" y="-20%" width="140%" height="140%">'
+                '<feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="7"/>'
+                '<feDisplacementMap in="SourceGraphic" scale="9"/></filter>'
+                f'<pattern id="{u}-hatch" width="9" height="9" patternUnits="userSpaceOnUse" '
+                f'patternTransform="rotate(-50)"><path d="M0 4H9" stroke="{self.pal["ink"]}" stroke-width="2"/>'
+                '</pattern></defs>'
+            )
         return (
-            f'<defs><filter id="{u}-rough" x="-20%" y="-20%" width="140%" height="140%">'
-            '<feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="7"/>'
-            '<feDisplacementMap in="SourceGraphic" scale="9"/></filter>'
-            f'<filter id="{u}-lift" x="-30%" y="-30%" width="160%" height="160%">'
-            '<feDropShadow dx="5" dy="7" stdDeviation="3" flood-color="#2A1020" flood-opacity=".38"/></filter>'
-            f'<radialGradient id="{u}-glow"><stop offset="0" stop-color="#FFE08A" stop-opacity=".75"/>'
-            '<stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>'
-            f'<pattern id="{u}-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)">'
-            f'<path d="M0 4H9" stroke="{self.pal["ink"]}" stroke-width="2"/></pattern></defs>'
+            f'<defs><filter id="{u}-lift" x="-30%" y="-30%" width="160%" height="160%">'
+            f'<feDropShadow dx="5" dy="7" stdDeviation="3" flood-color="{SHADOW}" flood-opacity=".38"/></filter>'
+            f'<radialGradient id="{u}-glow"><stop offset="0" stop-color="{HALO}" stop-opacity=".75"/>'
+            f'<stop offset="1" stop-color="{HALO}" stop-opacity="0"/></radialGradient></defs>'
         )
 
     def shape(self, d, fill):
@@ -163,9 +175,10 @@ class Pen:
                   f'<circle cx="59" cy="-215" r="11" fill="{ink}"/>')
             pupils = pupils[:1]
         g += "".join(f'<circle cx="{a}" cy="{b}" r="5" fill="{ink}"/>' for a, b in pupils)
-        g += f'<path d="{face["moods"][mood]}" fill="none" stroke="{ink}" stroke-width="4.5" stroke-linecap="round"/>'
+        mouth = face["moods"][mood]  # an open mouth (closed path) is filled, so the tooth shows
+        g += f'<path d="{mouth}" fill="{ink if mouth.endswith("Z") else "none"}" stroke="{ink}" stroke-width="4.5" stroke-linecap="round"/>'
         if name == "sidekick":  # periscope pupil, fang, living backpack
-            bag = ink if self.style == "ink" else "#FFFDF5"
+            bag = ink if self.style == "ink" else PAGE
             g += (f'<circle cx="0" cy="-342" r="10" fill="{ink}"/>'
                   f'<path d="M2-168l5 14 9-11Z" fill="#fff" stroke="{ink}" stroke-width="3"/>'
                   f'<g fill="none" stroke="{bag}" stroke-width="5" stroke-linecap="round">'
@@ -174,8 +187,20 @@ class Pen:
             g += f'<path d="M18-326l1 13 10-2 1-13Z" fill="#fff" stroke="{ink}" stroke-width="3"/>'
         if self.style == "ink":
             g = (f'<g filter="url(#{self.uid}-rough)">{g}'
-                 f'<path d="M20-120L52-190V-60H10Z" fill="url(#{self.uid}-hatch)" opacity=".55"/></g>')
+                 f'<path d="{HATCH[name]}" fill="url(#{self.uid}-hatch)" opacity=".55"/></g>')
         return f'<g transform="translate({x} {y}) scale({-scale if flip else scale} {scale})">{g}</g>'
+
+    def backdrop(self, light=(980, 400)):
+        """Empty 1280x720 stage. In color, `light` is where the page glows; ink has no glow."""
+        p, u, ink = self.pal, self.uid, self.pal["ink"]
+        a = f'<rect width="1280" height="720" fill="{p["background"]}"/>'
+        if self.style == "ink":
+            return a + (f'<path d="M0 604Q400 594 1280 606" fill="none" stroke="{ink}" stroke-width="4" '
+                        f'stroke-linejoin="round" filter="url(#{u}-rough)"/>')
+        lift = f'filter="url(#{u}-lift)"'
+        return a + (f'<g {lift}><path d="M560 0H1280V640H760Q520 420 560 0Z" fill="{p["wall"]}"/></g>'
+                    f'<g {lift}><path d="M0 600Q400 580 1280 604V720H0Z" fill="{p["ground"]}"/></g>'
+                    f'<circle cx="{light[0]}" cy="{light[1]}" r="380" fill="url(#{u}-glow)" opacity=".6"/>')
 
     def scene(self):
         """The key scene, 1280x720: the pair open a page like a door."""
@@ -184,15 +209,11 @@ class Pen:
         line = f'stroke="{ink}" stroke-width="4" stroke-linejoin="round"'
         rough = "" if color else f'filter="url(#{u}-rough)"'
         lift = f'filter="url(#{u}-lift)"' if color else ""
-        a = f'<rect width="1280" height="720" fill="{p["background"]}"/>'
+        a = self.backdrop()
         if color:
-            a += (f'<g {lift}><path d="M560 0H1280V640H760Q520 420 560 0Z" fill="{p["wall"]}"/></g>'
-                  f'<g {lift}><path d="M0 600Q400 580 1280 604V720H0Z" fill="{p["ground"]}"/></g>'
-                  f'<circle cx="980" cy="400" r="380" fill="url(#{u}-glow)" opacity=".6"/>'
-                  f'<path d="M890 604H1080L1010 720H560Z" fill="{p["glow"]}" opacity=".55"/>')
+            a += f'<path d="M890 604H1080L1010 720H560Z" fill="{p["glow"]}" opacity=".55"/>'
         else:
-            a += (f'<path d="M0 604Q400 594 1280 606" fill="none" {line} {rough}/>'
-                  f'<path d="M770 720L890 604H1110L1130 720Z" fill="{p["glow"]}" opacity=".5" {rough}/>')
+            a += f'<path d="M770 720L890 604H1110L1130 720Z" fill="{p["glow"]}" opacity=".5" {rough}/>'
         a += f'<g {rough}><g {lift}><path d="M890 160H1080V606H890Z" fill="{p["door"]}" {line}/></g>'
         for i in range(6):
             x, y = 905 + i * 29, 606 - i * 44
@@ -200,7 +221,7 @@ class Pen:
             a += f'<path d="M{x} {y}H1080V{y - 44}H{x}Z" fill="{fill}" {line}/>'
         a += ('<path d="M930 205l6 16 16 6-16 6-6 16-6-16-16-6 16-6ZM990 262l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z'
               f'M1025 190l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="{p["steps"] if color else ink}"/>'
-              f'<g {lift}><path d="M1080 160L1218 112V664L1080 606Z" fill="#FFFDF5" {line}/>'
+              f'<g {lift}><path d="M1080 160L1218 112V664L1080 606Z" fill="{PAGE}" {line}/>'
               f'<path d="M1168 129L1218 112V186Z" fill="{p["scholar"]["scarf"]}" {line}/></g>'
               '<path d="M1104 232L1190 212M1104 282L1190 270M1104 332L1190 328M1104 382L1160 384M1104 432L1190 442'
               f'M1104 482L1190 500" stroke="{ink}" stroke-width="7" stroke-linecap="round" opacity=".6"/></g>')

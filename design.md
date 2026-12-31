@@ -43,6 +43,12 @@ One picture holds one state. The exception is a reviewer's red pen, which is ink
 | `glow-deep` | `#F39A4A` | Stairs and stars inside the light |
 | `outline` | `#170C45` | All outlines and pupils |
 | `cream-text` | `#FFF1CF` | Text on purple |
+| `skin-scholar` | `#FFE3CF` | Scholar's face and hand |
+| `skin-sidekick` | `#B9754F` | Sidekick's face and hand |
+| `cream` | `#FFF8E8` | Periscope and the backpack's paper ears |
+| `page` | `#FFFDF5` | The page, in both styles |
+| `halo` | `#FFE08A` | Radial glow behind the page, fading to nothing |
+| `shadow` | `#2A1020` | Drop shadow, at 38% opacity |
 
 ### Ink style
 
@@ -54,6 +60,7 @@ One picture holds one state. The exception is a reviewer's red pen, which is ink
 | `wash-blue` | `#A5C8FA` | Sidekick's sweater |
 | `wash-green` | `#8FD6A8` | Scarf, socks, hat |
 | `wash-lilac` | `#C9B2F5` | Backpack, pencils, question mark |
+| `wash-skin` | `#EBC7A6` | Sidekick's face and hand |
 | `light-lilac` | `#D9C8FB` | Light on the floor, at 50% opacity |
 
 ### Red pen
@@ -120,7 +127,7 @@ Coordinates start at the feet and go up. The scholar is about 484 units tall and
 2. Give it exactly one impossible body feature and one object that behaves as if alive.
 3. Use mismatched or exaggerated eyes and at most one tooth.
 4. Build it as a list of `(path, role)` shapes, and give every role a color in both styles.
-5. Keep it original. Don't borrow features from existing cartoon characters.
+5. Keep it original. Don't borrow features from existing cartoon characters. Work through [ORIGINALITY.md](ORIGINALITY.md) before you call it finished.
 
 Avoid stick figures, realistic anatomy, and jokes about body type, race, gender or disability. Skin tones differ across the cast; keep it that way.
 
@@ -131,7 +138,7 @@ Avoid stick figures, realistic anatomy, and jokes about body type, race, gender 
 - Main line 3.5 px, plus a second 1.6 px line shifted by (2, −2) and turned 0.6°, as if traced twice
 - Roughen with turbulence: base frequency 0.03, 3 octaves, displacement 9
 - Color wash shifted by (6, 5) at 85% opacity, so it misses the lines slightly
-- Diagonal hatching on the shaded side only
+- Diagonal hatching on the shaded side only, inside the clothes, never on bare paper
 - No shadows, gradients or glow
 
 ### Color
@@ -195,9 +202,12 @@ The page is the main prop. It is pale, has a folded green corner, and shows text
 python3 src/draw.py scholar  --style ink   --out scholar.svg
 python3 src/draw.py sidekick --style color --mood worried --flip --out sidekick.svg
 python3 src/draw.py scene    --style color --out scene.svg
+python3 src/check.py scene.svg
 ```
 
-- `src/draw.py` needs Python 3 and nothing else. To compose a new scene, import `Pen` and call `figure()` and `shape()`.
+- `src/draw.py` needs Python 3 and nothing else. To compose a new scene, copy `examples/tent.py`: it calls `backdrop()` for the stage and `figure()` for the cast. `shape()` draws a new prop in either style.
+- `src/check.py` reports colors outside the palette, mixed states, embedded images and words drawn as art.
+- `tools/build_art.py` rebuilds every committed SVG. Run it after changing `src/draw.py`.
 - Give each SVG its own `--uid` when several share a page. Otherwise their filters and clips collide.
 - `slides/` holds the source of the sample deck: one `<section>` per slide, with shared styles in `deck.css` and order and fonts in `deck.json`. It was made for Claude's slide editor. `fragment` and `data-transition` follow reveal.js naming, but the files need a page around them to run elsewhere.
 
@@ -209,7 +219,8 @@ python3 src/draw.py scene    --style color --out scene.svg
 - [ ] Are red, purple, blue and green dominant, with yellow only as light?
 - [ ] Is all text real, at least 24 px, and clear of the drawings?
 - [ ] Does each slide still make sense as a still image?
+- [ ] Does `src/check.py` pass, and has anything new been through ORIGINALITY.md?
 
 ## 11. What exists so far
 
-The five sample slides set the style. The full 5 to 10 minute talk has not been written. The motion has been checked in still frames only, so play it through before relying on the timings.
+The five sample slides set the style, and `examples/tent.py` shows it carrying a new scene. The full 5 to 10 minute talk has not been written. The motion has been checked in still frames only, so play it through before relying on the timings.
