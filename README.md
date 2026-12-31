@@ -82,6 +82,7 @@ None of this proves that a drawing is unique. A person still has to look.
 | [src/](src) | The drawing code and the style checker |
 | [examples/](examples) | Ready-made SVG and PNG art |
 | [slides/](slides) | Source of a five-slide sample deck |
+| [animations/](animations) | Two animated, voiced stories, and a guide to making another |
 
 ## Contributing
 

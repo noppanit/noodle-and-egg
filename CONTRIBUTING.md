@@ -17,14 +17,15 @@ Thank you for helping. Good first contributions are a new scene, a new mood for 
 
    ```sh
    python3 tools/build_art.py
+   python3 animations/build_sprites.py
    python3 -m unittest discover tests
    ```
 
 4. Look at the result at full size and at about 300 px wide.
 5. Open a pull request with a before and after picture.
 
-The code uses only the Python standard library, version 3.9 or later. Please keep it that way.
+The code uses only the Python standard library, version 3.9 or later. Please keep it that way. The two exceptions are `tools/render.mjs` and `animations/build_voices.py`, which nobody needs unless they remake screenshots or voices.
 
 ## Screenshots
 
-The PNG files come from `tools/render.mjs`, the one tool with a dependency (Playwright). Its first lines say how to run it. Rerun it when a scene or slide changes.
+The PNG files come from `tools/render.mjs`, which needs Playwright. Its first lines say how to run it. Rerun it when a scene or slide changes.
