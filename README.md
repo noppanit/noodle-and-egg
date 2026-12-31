@@ -68,7 +68,7 @@ Agents drift toward styles they have seen. This project pushes back in three way
 
 - **Fixed characters.** The cast lives in code, so it can't slide into someone else's design.
 - **A checker.** [src/check.py](src/check.py) rejects stray colors, embedded images and links to other files.
-- **A review.** [ORIGINALITY.md](ORIGINALITY.md) is the routine for anything new, with a log of what has and hasn't been checked.
+- **A review.** [ORIGINALITY.md](ORIGINALITY.md) is the routine for anything new, from a silhouette test to an image search.
 
 None of this proves that a drawing is unique. A person still has to look.
 

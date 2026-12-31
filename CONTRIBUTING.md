@@ -5,7 +5,7 @@ Thank you for helping. Good first contributions are a new scene, a new mood for 
 ## Ground rules
 
 - **Only send work you may share.** It will be under the [MIT license](LICENSE).
-- **Keep it original.** No tracing, no "in the style of" prompts, no other people's characters. New characters and props go through the review in [ORIGINALITY.md](ORIGINALITY.md), including a line in the log.
+- **Keep it original.** No tracing, no "in the style of" prompts, no other people's characters. New characters and props go through the review in [ORIGINALITY.md](ORIGINALITY.md). Say in the pull request how it went, including any step you skipped.
 - **Say how it was made.** AI help is fine; name the tool in the pull request.
 - **Be kind.** Criticize the drawing, not the person.
 
