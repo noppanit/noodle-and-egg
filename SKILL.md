@@ -1,6 +1,6 @@
 ---
 name: noodle-and-egg
-description: Draw original cartoons in the Noodle and Egg style, as SVG. Use when asked for a cartoon, illustration, comic panel, slide art or diagram character in this style, for the scholar or the sidekick, or for a new character or scene that must not copy another artist's work.
+description: Draw original cartoons in the Noodle and Egg style, as SVG. Use when asked for a cartoon, illustration, comic panel, slide art or diagram character in this style, for the scholar or the sidekick, for an animated explainer with these characters, or for a new character or scene that must not copy another artist's work.
 license: MIT
 ---
 
@@ -27,6 +27,10 @@ Paths below are relative to this file. Everything runs on Python 3 with no packa
 4. **For a new scene,** copy `examples/tent.py` and change it. Use `pen.backdrop()` for the stage, `pen.figure()` for the cast and `pen.shape(path, color)` for props. Take colors from `STYLES`.
 5. **For a new character or a new kind of prop,** follow "Adding a character" in `design.md`, then do the review in `ORIGINALITY.md`. Reusing the existing cast and page needs no review.
 6. **Check it.** Run `python3 src/check.py your-file.svg` and fix what it reports. Then render the SVG and look at it; the checker can't see overlaps, cropping or a weak joke.
+
+## Animate it
+
+For an animated story or explainer, follow [animations/README.md](animations/README.md). It covers how to write the story, how the player works, and mistakes to avoid. Two finished examples sit beside it.
 
 ## Keep it original
 
