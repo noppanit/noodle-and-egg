@@ -11,7 +11,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-from draw import HALO, PAGE, PAPER, RED_PEN, SHADOW, STYLES
+from draw import HALO, LILAC, PAGE, PAPER, RED_PEN, SHADOW, STYLES
 
 PAINT = ("fill", "stroke", "stop-color", "flood-color", "lighting-color", "color")
 BANNED = {
@@ -32,7 +32,7 @@ def _hexes(value):
 
 SHARED = {c.upper() for c in (PAPER, PAGE, RED_PEN, "#FFFFFF")}
 PALETTES = {name: _hexes(pal) for name, pal in STYLES.items()}
-PALETTES["color"] |= {HALO.upper(), SHADOW.upper()}
+PALETTES["color"] |= {HALO.upper(), LILAC.upper(), SHADOW.upper()}
 OUTLINES = {name: pal["ink"].upper() for name, pal in STYLES.items()}
 
 

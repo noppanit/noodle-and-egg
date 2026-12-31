@@ -74,6 +74,9 @@ class Checker(unittest.TestCase):
             with self.subTest(body=body):
                 self.assertFinds(body, message)
 
+    def test_accepts_prop_colors_no_character_wears(self):
+        self.assertEqual(check(f'<svg {NS}><path stroke="#170C45" fill="#A678F2"/></svg>'), [])
+
     def test_accepts_red_pen_and_short_hex(self):
         self.assertEqual(check(f'<svg {NS}><path stroke="#170C45" fill="#fff"/><path stroke="#D9304A"/></svg>'), [])
 
