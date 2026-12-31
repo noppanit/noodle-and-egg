@@ -37,15 +37,15 @@ One picture holds one state. The exception is a reviewer's red pen, which is ink
 | `blue` | `#3F86FF` | Sidekick's sweater |
 | `blue-light` | `#6BA3FF` | Sidekick's sleeve |
 | `blue-deep` | `#1F3FA8` | Scholar's hair and legs |
-| `green` | `#3CCB8A` | Scarf, socks, folded page corner |
-| `lilac` | `#A678F2` | Backpack |
+| `green` | `#3CCB8A` | Scarf, socks, lunch sack, folded page corner |
+| `lilac` | `#A678F2` | Small props, such as the reviewer's stamp |
 | `glow` | `#FFD87A` | Light, rim light, doorway |
 | `glow-deep` | `#F39A4A` | Stairs and stars inside the light |
 | `outline` | `#170C45` | All outlines and pupils |
 | `cream-text` | `#FFF1CF` | Text on purple |
 | `skin-scholar` | `#FFE3CF` | Scholar's face and hand |
 | `skin-sidekick` | `#B9754F` | Sidekick's face and hand |
-| `cream` | `#FFF8E8` | Periscope and the backpack's paper ears |
+| `cream` | `#FFF8E8` | Periscope and the rolled page in the lunch sack |
 | `page` | `#FFFDF5` | The page, in both styles |
 | `halo` | `#FFE08A` | Radial glow behind the page, fading to nothing |
 | `shadow` | `#2A1020` | Drop shadow, at 38% opacity |
@@ -58,8 +58,8 @@ One picture holds one state. The exception is a reviewer's red pen, which is ink
 | `ink` | `#2B2A8C` | Lines, hair, shoes and text |
 | `wash-red` | `#FF9A9A` | Scholar's coat |
 | `wash-blue` | `#A5C8FA` | Sidekick's sweater |
-| `wash-green` | `#8FD6A8` | Scarf, socks, hat |
-| `wash-lilac` | `#C9B2F5` | Backpack, pencils, question mark |
+| `wash-green` | `#8FD6A8` | Scarf, socks, hat, lunch sack |
+| `wash-lilac` | `#C9B2F5` | Pencils, question mark |
 | `wash-skin` | `#EBC7A6` | Sidekick's face and hand |
 | `light-lilac` | `#D9C8FB` | Light on the floor, at 50% opacity |
 
@@ -112,7 +112,7 @@ Keep all of these:
 - One fang and wide eyes
 - A cap with a periscope eye on top
 - A sweater over the lower half, tiny legs and big shoes
-- A backpack that is alive: paper ears, two eyes and a zigzag mouth
+- A green lunch sack on its back that is alive: a jagged top, two eyes and a zigzag mouth, with a rolled page sticking out
 - Usually a magnifying glass over the far eye
 
 Moods: `happy`, `worried`. The sidekick asks, looks closely and worries.

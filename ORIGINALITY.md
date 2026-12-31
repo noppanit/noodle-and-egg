@@ -10,7 +10,7 @@ Thick outlines, flat color, round eyes and big noses are common cartoon language
 
 - **Two states with a meaning.** Ink is an unproven idea; color is a proven one.
 - **The page is the light.** It is the main prop and the only thing that glows, and every rim light points at it.
-- **One impossible body and one living object.** The scholar has a noodle neck and pencils stuck through towering hair. The sidekick has a periscope eye and a backpack that is alive.
+- **One impossible body and one living object.** The scholar has a noodle neck and pencils stuck through towering hair. The sidekick has a periscope eye and a lunch sack that is alive.
 
 Change one and you still have the style. Drop all three and you have a generic cartoon.
 
@@ -40,5 +40,6 @@ If you find a match you didn't intend, treat it as a bug. Open an issue with a l
 
 | Date | What | How it was made | Closest three | Image search |
 |---|---|---|---|---|
-| 2026-12 | The scholar and the sidekick | With Claude, as paths in `src/draw.py` | Not done | Not done |
+| 2026-12 | The scholar | With Claude, as paths in `src/draw.py` | By an agent only. Marge Simpson: tall blue hair. Olive Oyl and Beaker: tall, thin build | Not done |
+| 2026-12 | The sidekick | With Claude, as paths in `src/draw.py`. A review led to the lunch sack, which replaced a purple backpack | By an agent only. Backpack from Dora the Explorer: a bag with a face. An Among Us crewmate: round body, short legs. A Minion: blue clothes, and a round body, though the periscope and sack change the outline | Not done |
 | 2026-12 | The tent scene | With Claude, from the existing cast and page; no new characters | Not needed | Not needed |

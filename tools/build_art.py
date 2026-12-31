@@ -32,8 +32,13 @@ def cast(style):
     """Every pose in a row."""
     pen = Pen(style, "m" + style)
     body = f'<rect width="1840" height="580" fill="{pen.pal["background"]}"/>'
+    if style == "color":
+        body += f'<path d="M0 516Q700 500 1840 520V580H0Z" fill="{pen.pal["ground"]}"/>'
+    else:
+        body += (f'<path d="M0 530Q700 522 1840 532" fill="none" stroke="{pen.pal["ink"]}" stroke-width="4" '
+                 f'filter="url(#{pen.uid}-rough)"/>')
     for i, (name, pose) in enumerate(MOODS):
-        body += pen.figure(name, x=[200, 500, 800, 1100, 1390, 1680][i], y=545, **pose)
+        body += pen.figure(name, x=[190, 521, 852, 1167, 1435, 1703][i], y=545, **pose)
     return document(pen.defs() + body, (0, 0, 1840, 580),
                     "The scholar happy, stern and thrilled; the sidekick happy, worried and with a magnifying glass")
 

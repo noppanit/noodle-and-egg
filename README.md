@@ -44,7 +44,7 @@ The first two write SVG files. The last one checks them against the style: palet
 ![The scholar happy, stern and thrilled, then the sidekick happy, worried and with a magnifying glass, in ink](docs/cast-ink.svg)
 ![The same six poses in full color](docs/cast-color.svg)
 
-**The scholar** is tall, thin and over-prepared. **The sidekick** is round, small and nosy, and wears a backpack that is alive.
+**The scholar** is tall, thin and over-prepared. **The sidekick** is round, small and nosy, and carries a lunch sack that is alive.
 
 ## Make a new scene
 
@@ -54,11 +54,13 @@ Here the page becomes a tent. It took one short file, [examples/tent.py](example
 |---|---|
 | ![The scholar holds up a page like a tent while the sidekick inspects it, in ink](examples/tent-ink.png) | ![The same tent scene in full color, glowing from inside](examples/tent-color.png) |
 
-It works for slides too. These two are from the sample deck in [slides/](slides):
+It works for slides too. These two are from the sample deck in [slides/](slides). A process moves from ink to color:
 
-| A process | A dramatic moment |
-|---|---|
-| ![Four panels that move from an ink question to a finished color paper](docs/slide-journey.png) | ![The scholar stamps "Revise!" on a page while the sidekick worries](docs/slide-review.png) |
+![Four panels that move from an ink question to a finished color paper](docs/slide-journey.png)
+
+A dramatic moment gets the whole stage:
+
+![The scholar stamps "Revise!" on a page while the sidekick worries](docs/slide-review.png)
 
 ## Keeping it original
 

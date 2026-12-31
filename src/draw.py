@@ -28,9 +28,8 @@ SCHOLAR = [('M-28-124H-8L-10-8H-24ZM12-124H32L28-8H14Z', 'leg'),
   'coat2'),
  ('M111 -290a15 14 0 1 0 30 0a15 14 0 1 0 -30 0Z', 'skin')]
 
-SIDEKICK = [('M-104-196C-124-236-116-272-100-274C-88-270-88-232-90-196ZM-80-196C-82-240-66-276-54-272C-44-262-54-226-64-196Z',
-  'paper'),
- ('M-124-180Q-126-204-104-204H-46V-56H-104Q-124-56-124-74Z', 'bag'),
+SIDEKICK = [('M-110-200L-127-264Q-113-278-96-272L-80-200Z', 'paper'),
+ ('M-104-56L-133-206L-121-222L-110-208L-98-226L-87-211L-76-229L-64-214L-46-56Z', 'bag'),
  ('M-28-60H-16V-6H-28ZM18-60H30V-6H18Z', 'leg'),
  ('M-52-6Q-52-26-28-24H-10Q2-14 0 4H-52ZM10-24H34Q66-22 66 4H8Z', 'shoe'),
  ('M-8-280L-16-326H4L10-280Z', 'scarf'),
@@ -71,7 +70,7 @@ STYLES = {
              'hair': '#2B2A8C',
              'shoe': '#2B2A8C',
              'pencil': '#C9B2F5'},
- 'sidekick': {'bag': '#C9B2F5',
+ 'sidekick': {'bag': '#8FD6A8',
               'coat': '#A5C8FA',
               'coat2': '#A5C8FA',
               'hat': '#8FD6A8',
@@ -93,7 +92,7 @@ STYLES = {
              'skin': '#FFE3CF',
              'pencil': '#FFD87A'},
  'sidekick': {'paper': '#FFF8E8',
-              'bag': '#A678F2',
+              'bag': '#3CCB8A',
               'leg': '#170C45',
               'shoe': '#170C45',
               'coat': '#3F86FF',
@@ -107,6 +106,7 @@ PAGE = "#FFFDF5"  # the page, in both styles
 HALO = "#FFE08A"  # the radial glow behind the page, color only
 SHADOW = "#2A1020"  # drop shadow, color only
 RED_PEN = "#D9304A"  # stamps and corrections
+LILAC = "#A678F2"  # small props, color only
 PARTS = {"scholar": SCHOLAR, "sidekick": SIDEKICK}
 SIZE = {"scholar": (-165, -500, 320, 520), "sidekick": (-140, -380, 250, 400)}
 
@@ -177,12 +177,11 @@ class Pen:
         g += "".join(f'<circle cx="{a}" cy="{b}" r="5" fill="{ink}"/>' for a, b in pupils)
         mouth = face["moods"][mood]  # an open mouth (closed path) is filled, so the tooth shows
         g += f'<path d="{mouth}" fill="{ink if mouth.endswith("Z") else "none"}" stroke="{ink}" stroke-width="4.5" stroke-linecap="round"/>'
-        if name == "sidekick":  # periscope pupil, fang, living backpack
-            bag = ink if self.style == "ink" else PAGE
+        if name == "sidekick":  # periscope pupil, fang, living lunch sack
             g += (f'<circle cx="0" cy="-342" r="10" fill="{ink}"/>'
                   f'<path d="M2-168l5 14 9-11Z" fill="#fff" stroke="{ink}" stroke-width="3"/>'
-                  f'<g fill="none" stroke="{bag}" stroke-width="5" stroke-linecap="round">'
-                  '<path d="M-113-154v1M-94-154v1" stroke-width="13"/><path d="M-115-126l7 6 7-6 7 6"/></g>')
+                  f'<g fill="none" stroke="{ink}" stroke-width="5" stroke-linecap="round">'
+                  '<path d="M-114-184v1M-95-186v1" stroke-width="13"/><path d="M-113-160l7 6 7-6 7 6"/></g>')
         else:  # one tooth
             g += f'<path d="M18-326l1 13 10-2 1-13Z" fill="#fff" stroke="{ink}" stroke-width="3"/>'
         if self.style == "ink":
