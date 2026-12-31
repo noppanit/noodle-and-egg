@@ -30,16 +30,6 @@ Reusing the existing cast doesn't need this.
 3. **Compare.** For each one, compare silhouette, head feature, colors, outfit and signature prop. If two or more match, redesign the ones that do. Recoloring alone is not a redesign.
 4. **Image search.** A person runs the finished picture through a reverse image search or two, and looks at the results.
 5. **Run the checker.** `python3 src/check.py file.svg` rejects embedded images and links to other files, so every mark is a path you can read.
-6. **Log it** in the table below.
+6. **Report it.** Say in the pull request, or to the person who asked for the drawing, which steps you did and which you skipped. "Not done" is an honest answer.
 
 If you find a match you didn't intend, treat it as a bug. Open an issue with a link to the other work.
-
-## Log
-
-"Not done" is an honest answer. Don't fill in a step that nobody did.
-
-| Date | What | How it was made | Closest three | Image search |
-|---|---|---|---|---|
-| 2026-12 | The scholar | With Claude, as paths in `src/draw.py` | By an agent only. Marge Simpson: tall blue hair. Olive Oyl and Beaker: tall, thin build | Not done |
-| 2026-12 | The sidekick | With Claude, as paths in `src/draw.py`. A review led to the lunch sack, which replaced a purple backpack | By an agent only. Backpack from Dora the Explorer: a bag with a face. An Among Us crewmate: round body, short legs. A Minion: blue clothes, and a round body, though the periscope and sack change the outline | Not done |
-| 2026-12 | The tent scene | With Claude, from the existing cast and page; no new characters | Not needed | Not needed |
